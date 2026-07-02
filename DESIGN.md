@@ -40,10 +40,11 @@ Single column, generous vertical rhythm (`clamp()`-based section padding, larger
 ## Components
 
 - **CTA link** (email/LinkedIn): large text link in `--accent` color, no button chrome/borders — the color and size are the affordance.
-- **Project row**: title (Space Grotesk, bold, large) + description (body) + tag row (Space Mono, `--muted`, small, uppercase-free — no eyebrow-style tracked caps) + external link icon or arrow.
+- **Project row**: signal mark + title (Space Grotesk, bold, large) + description (body) + tag row (Space Mono, `--muted`, small, uppercase-free — no eyebrow-style tracked caps).
+- **Signal Trace** (`app/components/graphics.tsx`): one motif, two scales, both rendered as `--ink`/`--muted` strokes only (never `--accent`, preserving accent scarcity). `HeroSignalTrace` — a full-width hairline instrument-readout line (irregular spikes, not a smooth wave or a candlestick/finance chart) pinned to the bottom edge of the hero, decoupled from the text flow. `ProjectMark` — a miniature version of the same shape, placed before each Selected Work and Bio row title. Deliberately excluded from Beyond Work, Current Focus, and Contact — those are prose, not lists, and the personal section shouldn't inherit finance/engineering-coded visual language.
 - **Section heading**: Space Grotesk bold, no numbered markers, no tracked-caps eyebrows above them — sections are separated by whitespace and scale, not by decorative labels.
 - Focus states: visible `--accent` outline on all interactive elements for keyboard nav.
 
 ## Motion
 
-None in v1. Static, confident, no scroll-triggered reveals, no hover transforms beyond simple color/opacity transitions on links (instant affordance, not "animation").
+One deliberate moment: the hero `HeroSignalTrace` draws itself in once on page load (`stroke-dashoffset`, ~900ms, ease-out-quart, small delay so it doesn't compete with headline paint). Pure CSS keyframe, no JS, no scroll-trigger. `prefers-reduced-motion: reduce` snaps it to fully-drawn immediately — the headline/subhead never depend on the animation firing. Everywhere else stays static: no scroll-triggered reveals, no hover transforms beyond simple color/opacity transitions on links.

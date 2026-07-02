@@ -49,3 +49,25 @@ button:focus-visible {
   background: var(--accent);
   color: var(--accent-ink);
 }
+
+@keyframes signal-draw {
+  from {
+    stroke-dashoffset: 1600;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.signal-trace path {
+  stroke-dasharray: 1600;
+  stroke-dashoffset: 1600;
+  animation: signal-draw 900ms cubic-bezier(0.25, 1, 0.5, 1) 200ms forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signal-trace path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}

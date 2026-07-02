@@ -1,4 +1,13 @@
+import { HeroSignalTrace, ProjectMark } from "./components/graphics";
+
 const PROJECTS = [
+  {
+    title: "Multi-Issuer Quoting Tool",
+    status: "Shipped",
+    description:
+      "A multi-issuer structured products quoting tool, built solo with Cursor and used daily inside Goldhorse Capital Management — flagged by the firm's head of AI adoption and recommended to the founder.",
+    tags: ["Cursor", "Structured Products", "Desktop"],
+  },
   {
     title: "Obsidian AI Vault",
     status: "In progress",
@@ -65,8 +74,8 @@ const CAREER = [
 export default function Home() {
   return (
     <main>
-      <section className="px-6 pt-28 pb-20 sm:px-10 sm:pt-36 sm:pb-28 md:px-16">
-        <div className="mx-auto max-w-4xl">
+      <section className="relative overflow-hidden px-6 pt-28 pb-20 sm:px-10 sm:pt-36 sm:pb-28 md:px-16">
+        <div className="relative z-10 mx-auto max-w-4xl">
           <h1
             className="text-[clamp(2.5rem,6vw+1rem,5.5rem)] font-bold leading-[1.05] tracking-[-0.02em]"
             style={{ textWrap: "balance" }}
@@ -78,6 +87,7 @@ export default function Home() {
             products. Now building the tools that come next.
           </p>
         </div>
+        <HeroSignalTrace className="signal-trace pointer-events-none absolute inset-x-0 bottom-0 z-0 h-16 w-full sm:h-24" />
       </section>
 
       <section className="px-6 py-16 sm:px-10 sm:py-24 md:px-16">
@@ -109,9 +119,12 @@ export default function Home() {
                 }`}
               >
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                  <h3 className="text-xl font-bold sm:text-2xl">
-                    {project.title}
-                  </h3>
+                  <div className="flex items-center gap-3">
+                    <ProjectMark />
+                    <h3 className="text-xl font-bold sm:text-2xl">
+                      {project.title}
+                    </h3>
+                  </div>
                   <span className="font-mono text-sm text-accent">
                     {project.status}
                   </span>
@@ -143,7 +156,8 @@ export default function Home() {
                   i !== 0 ? "border-t border-ink/10" : "pt-0"
                 }`}
               >
-                <span className="font-mono text-sm text-muted sm:w-44 sm:shrink-0">
+                <span className="flex items-center gap-3 font-mono text-sm text-muted sm:w-44 sm:shrink-0">
+                  <ProjectMark />
                   {item.period}
                 </span>
                 <span className="leading-relaxed">
